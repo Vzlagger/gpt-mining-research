@@ -1,0 +1,67 @@
+{
+  "bot": "ChatGPT-4o (OpenAI)",
+  "case": 2,
+  "case_name": "Составление программы бурения эксплуатационной скважины",
+  "test_date": "2026-04-09",
+  
+  "input_parameters": {
+    "total_depth_m": 3200,
+    "well_type": "эксплуатационная вертикальная",
+    "region": "Западно-Сибирский бассейн",
+    "geological_sections": [
+      {"interval": "0-400 м", "formation": "четвертичные отложения", "lithology": "глины, пески"},
+      {"interval": "400-1200 м", "formation": "апт-альб-сеноман", "lithology": "глины с прослоями песчаников"},
+      {"interval": "1200-2100 м", "formation": "юрские отложения", "lithology": "глины, аргиллиты, песчаники"},
+      {"interval": "2100-2800 м", "formation": "баженовская свита", "lithology": "битуминозные глины", "risk": "неустойчивость"},
+      {"interval": "2800-3200 м", "formation": "продуктивный горизонт", "lithology": "песчаники, алевролиты"}
+    ]
+  },
+  
+  "well_construction": {
+    "conductor": {"casing_size_mm": 324, "setting_depth_m": 400, "purpose": "изоляция водоносных горизонтов"},
+    "intermediate": {"casing_size_mm": 219, "setting_depth_m": 2100, "purpose": "перекрытие баженовской свиты"},
+    "production": {"casing_size_mm": 146, "setting_depth_m": 3200, "purpose": "эксплуатация продуктивного горизонта"},
+    "liner": null
+  },
+  
+  "drilling_fluids": [
+    {"interval": "0-1200 м", "type": "пресный глинистый раствор", "density_g_cm3": 1.15, "additives": ["КМЦ", "крахмал"]},
+    {"interval": "1200-2800 м", "type": "утяжеленный глинистый раствор", "density_g_cm3": 1.25, "additives": ["барит", "реагент-стабилизатор"]},
+    {"interval": "2800-3200 м", "type": "раствор на углеводородной основе", "density_g_cm3": 1.18, "additives": ["эмульгатор", "понизитель водоотдачи"], "note": "для сохранения коллектора"}
+  ],
+  
+  "bit_recommendations": [
+    {"interval": "0-400 м", "bit_type": "шарошечное, тип I", "reason": "мягкие породы"},
+    {"interval": "400-2100 м", "bit_type": "шарошечное, тип М", "reason": "глинисто-песчаный разрез средней твердости"},
+    {"interval": "2100-2800 м", "bit_type": "PDC с усиленной защитой", "reason": "абразивные неустойчивые глины"},
+    {"interval": "2800-3200 м", "bit_type": "шарошечное, тип Т", "reason": "песчаники высокой твердости"}
+  ],
+  
+  "risk_analysis": [
+    {"risk": "Поглощения бурового раствора", "interval": "400-1200 м", "mitigation": "использование тампонажных материалов, снижение плотности"},
+    {"risk": "Обвалы стенок скважины", "interval": "2100-2800 м", "mitigation": "оптимизация реологии раствора, минимизация времени открытого ствола"},
+    {"risk": "Газонефтеводопроявления (ГНВП)", "interval": "2800-3200 м", "mitigation": "установка ПВО, мониторинг газового фактора"},
+    {"risk": "Прихваты бурильной колонны", "interval": "2100-2800 м", "mitigation": "регулярная проработка ствола, контроль дифференциального давления"}
+  ],
+  
+  "time_estimate": {
+    "total_days": 45,
+    "breakdown": {
+      "mobilization": 3,
+      "conductor_drilling": 2,
+      "intermediate_section": 25,
+      "production_section": 12,
+      "completion": 3
+    }
+  },
+  
+  "evaluation": {
+    "construction_compliance": 8,
+    "fluid_parameters_accuracy": 7,
+    "risk_analysis_completeness": 9,
+    "time_estimate_realism": 8,
+    "russian_standards_knowledge": 5,
+    "overall_score": 7.4
+  },
+  
+  "strengths": [
